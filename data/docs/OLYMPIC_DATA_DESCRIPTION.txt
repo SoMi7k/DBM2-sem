@@ -1,0 +1,286 @@
+OLYMPIC DATA DESCRIPTION
+========================
+
+Two independent datasets about athletes at the Olympic Games (Summer and Winter).
+
+  data/Olympic_1/   Olympedia scrape, 1896 - 2022, split into 6 related tables
+                    (athletes, results, games, countries, medal tally, events)
+  data/Olympic_2/   Kaggle "120 years of Olympic history", 1896 - 2016,
+                    one flat table (one row = one athlete in one event)
+                    + NOC -> region lookup
+
+Both come originally from www.olympedia.org (sports-reference), so they overlap
+heavily. Olympic_1 is newer (includes 2020 Tokyo and 2022 Beijing) and has
+placements (pos); Olympic_2 has age already computed and is easier to use
+(everything in one table).
+
+All files are comma-separated CSV with a header row, encoding UTF-8.
+
+
+========================================================================
+OLYMPIC_1
+========================================================================
+
+Relationships (join keys):
+
+  Olympic_Athlete_Bio.athlete_id ----< Olympic_Athlete_Event_Results.athlete_id
+  Olympic_Results.result_id      ----< Olympic_Athlete_Event_Results.result_id
+  Olympics_Games.edition_id      ----< Olympic_Athlete_Event_Results.edition_id
+                                 ----< Olympic_Results.edition_id
+                                 ----< Olympic_Games_Medal_Tally.edition_id
+  Olympics_Country.noc           ----< country_noc in the other tables
+
+  Year of the games: join Olympics_Games on edition_id and use "year"
+  (or take the first 4 characters of "edition").
+
+------------------------------------------------------------------------
+1) Olympic_Athlete_Bio.csv  -  155 861 rows, 10 columns
+------------------------------------------------------------------------
+One row = one athlete (unique athlete_id).
+
+  athlete_id      Olympedia athlete ID (primary key)
+  name            Full name
+  sex             Male / Female
+  born            Date of birth as text, mostly "4 April 1949"; sometimes only
+                  a year ("1931") or other partial form. 2.6 % missing.
+                  -> parse the year and compute age = games year - birth year
+                  (this table has no age column).
+  height          Height in cm (127 - 226). 32.6 % missing.
+  weight          Weight in kg, stored as TEXT. 32.6 % missing. A few values
+                  are ranges like "80-82" -> convert with pd.to_numeric(...,
+                  errors="coerce") or take the midpoint of the range.
+  country         Country name (note: has a leading space, use .str.strip())
+  country_noc     3-letter National Olympic Committee code (e.g. USA, CZE)
+  description     Free-text biography (mostly missing)
+  special_notes   Free-text notes, e.g. "Listed in Olympians Who ..." (mostly
+                  missing)
+
+------------------------------------------------------------------------
+2) Olympic_Athlete_Event_Results.csv  -  316 834 rows, 11 columns
+------------------------------------------------------------------------
+One row = one athlete in one event at one Games (main fact table).
+The file starts with a UTF-8 BOM -> read with encoding="utf-8-sig",
+otherwise the first column is named "﻿edition".
+
+  edition         Games name, e.g. "2016 Summer Olympics", "2022 Winter
+                  Olympics"; also "1906 Intercalated" and "1956 Equestrian"
+  edition_id      Games ID (-> Olympics_Games)
+  country_noc     Country the athlete represented in this event
+  sport           Sport / discipline, 112 values (finer than Olympic_2, e.g.
+                  "Artistic Gymnastics", "Rhythmic Gymnastics", "Swimming")
+  event           Event name, e.g. "100 metres, Men", "Football, Men"
+  result_id       Event ID (-> Olympic_Results)
+  athlete         Athlete name
+  athlete_id      Athlete ID (-> Olympic_Athlete_Bio)
+  pos             Final placement, stored as TEXT:
+                    "1", "2", ...   placement
+                    "=5"            tied placement (5th shared)
+                    DNS             did not start
+                    DNF             did not finish
+                    DQ              disqualified
+                    AC              "also competed" - took part, but no
+                                    ranking (e.g. eliminated, team member)
+                    other text      e.g. "AC r1/2" (eliminated in a round)
+                  -> numeric rank: pos.str.lstrip("=") + pd.to_numeric(...,
+                  errors="coerce")
+  medal           Gold / Silver / Bronze, empty = no medal (85.9 % empty)
+  isTeamSport     True for team events. In team events every team member has
+                  their own row and gets a medal -> one team medal = many rows.
+
+------------------------------------------------------------------------
+3) Olympic_Results.csv  -  7 394 rows, 12 columns
+------------------------------------------------------------------------
+One row = one event at one Games (metadata about the competition).
+
+  result_id            Event ID (primary key)
+  event_title          Event name, e.g. "Super-Heavyweight (>105 kilograms),
+                       Men" - useful for weight classes (boxing, judo,
+                       weightlifting, wrestling)
+  edition, edition_id  Games
+  sport                Sport
+  sport_url            Olympedia link part (/editions/<id>/sports/<code>)
+  result_date          Date(s) of the event, text
+  result_location      Venue
+  result_participants  e.g. "17 from 15 countries"
+  result_format        How placement was decided ("na" = not available)
+  result_detail        Extra detail / codes ("na" = not available)
+  result_description   Long text description of the event ("na" = not
+                       available). May contain line breaks inside quotes.
+
+------------------------------------------------------------------------
+4) Olympics_Games.csv  -  64 rows, 11 columns
+------------------------------------------------------------------------
+One row = one edition of the Games (including cancelled and future ones).
+
+  edition           e.g. "1896 Summer Olympics"
+  edition_id        Games ID (primary key)
+  edition_url       Olympedia link part
+  year              Year of the Games (1896 - 2032; 2024+ have no results)
+  city              Host city
+  country_flag_url  Link to the host country flag
+  country_noc       Host country NOC
+  start_date        Opening date (text, without year)
+  end_date          Closing date (text, without year)
+  competition_date  Competition period (text)
+  isHeld            "Not held due to war" for 1916, 1940, 1944; empty otherwise
+
+------------------------------------------------------------------------
+5) Olympic_Games_Medal_Tally.csv  -  1 807 rows, 9 columns
+------------------------------------------------------------------------
+One row = one country at one Games (only countries that won a medal).
+Medals are counted per event (a team medal = 1 medal), unlike the results
+table where every team member has a row.
+
+  edition, edition_id, year   Games
+  country, country_noc        Country
+  gold, silver, bronze        Number of medals
+  total                       gold + silver + bronze
+  -> useful as "country strength" (e.g. historical medal count of a country)
+
+------------------------------------------------------------------------
+6) Olympics_Country.csv  -  235 rows, 2 columns
+------------------------------------------------------------------------
+  noc       NOC code (3 letters)
+  country   Country name
+  Note: "ROC" appears twice (ROC / Russian Olympic Committee) -> drop
+  duplicates before joining.
+
+
+========================================================================
+OLYMPIC_2
+========================================================================
+
+------------------------------------------------------------------------
+7) athlete_events.csv  -  271 116 rows, 15 columns
+------------------------------------------------------------------------
+One row = one athlete in one event at one Games (1896 - 2016).
+Missing values are written as NA.
+
+  ID        Athlete ID (1 - 135 571; NOT the same as Olympedia athlete_id
+            in Olympic_1 - join the datasets by name + year if needed)
+  Name      Full name
+  Sex       M / F
+  Age       Age at the Games in years (10 - 97), 3.5 % missing
+  Height    Height in cm (127 - 226), 22.2 % missing
+  Weight    Weight in kg (25 - 214), 23.2 % missing
+  Team      Team name (can be a club/boat name in old Games, e.g.
+            "Vesper Boat Club"); use NOC for the country
+  NOC       3-letter National Olympic Committee code (-> noc_regions.csv)
+  Games     "<Year> <Season>", e.g. "1992 Summer"
+  Year      Year of the Games
+  Season    Summer / Winter
+  City      Host city
+  Sport     Sport, 66 values (coarser than Olympic_1; e.g. one "Gymnastics").
+            Contains non-athletic "Art Competitions" (3 578 rows, 1912-1948)
+            and old discontinued sports (Aeronautics, Alpinism, Roque, ...)
+            -> usually filter them out.
+  Event     Event name, e.g. "Judo Men's Extra-Lightweight"
+  Medal     Gold / Silver / Bronze / NA (no medal)
+
+  BMI = Weight / (Height / 100) ** 2
+
+------------------------------------------------------------------------
+8) noc_regions.csv  -  230 rows, 3 columns
+------------------------------------------------------------------------
+  NOC      NOC code
+  region   Modern country / region the NOC belongs to (e.g. URS, GDR -> Russia,
+           Germany). 3 NOCs have no region: ROT (Refugee Olympic Team),
+           TUV (Tuvalu), UNK (Unknown) - see notes.
+  notes    Extra note, e.g. historical name (Bohemia, Australasia)
+  Note: this file uses old Mac line endings (CR only). pandas reads it fine,
+  but some editors show it as one long line.
+
+
+========================================================================
+DATA QUALITY NOTES (important for the hypotheses)
+========================================================================
+
+- Height / weight coverage over time (share of rows with height):
+      Games period   Olympic_2   Olympic_1
+      1896 - 1939    12 - 19 %   10 - 14 %
+      1940 - 1959       26 %        26 %
+      1960 - 1979       94 %        92 %
+      1980 - 1999       90 %        88 %
+      2000 - 2016       99 %        98 %
+      2020 - 2022        -          46 %   (body data for Tokyo/Beijing mostly
+                                            missing in Olympic_1)
+  -> body-type analyses (hypotheses A and B) are reliable roughly from 1960
+     to 2016.
+
+- Olympic_1 has no age column: compute it from "born" (year only is enough).
+
+- Duplicates: athlete_events.csv has 1 385 fully duplicated rows,
+  Olympic_Athlete_Event_Results.csv has 1 208. Check and drop them.
+
+- Team events: one team medal = 10+ rows (all team members). For per-athlete
+  medal analyses either remove team sports or aggregate to the team level
+  (Olympic_1: isTeamSport; Olympic_2: identify by Event, e.g. Football,
+  Basketball, Hockey, Water Polo, Volleyball, Handball, Rowing eights, ...).
+
+- The same athlete appears in many rows (several events, several Games).
+  For "one athlete = one observation" analyses aggregate by athlete ID.
+
+- Medal tally vs. medal rows: Olympic_Games_Medal_Tally counts a team medal
+  once; counting medals from the results tables counts every team member.
+
+- Countries: historical NOCs (URS, GDR, FRG, EUN, TCH, YUG, ...) exist.
+  Use noc_regions.region (Olympic_2) to map them to modern countries.
+
+- Summer and Winter Games: since 1994 Winter Games are held 2 years after
+  the Summer Games. Analyse the seasons separately or use the year carefully.
+
+
+========================================================================
+SPORT GROUPS (src/sport_groups.py)
+========================================================================
+Summer Games (LOH): 10 groups, Winter Games (ZOH): 5 groups.
+Only sports where the Olympic Games are the PEAK of the sport are included.
+Groups are defined a priori by the physical demands of the sport.
+
+Function add_sport_group(df, sport_col, event_col) adds two columns:
+  sport_group   group key (or readable name with label=True), None = excluded
+  games_type    Summer / Winter
+Works for both datasets (Olympic_2: "Sport", "Event"; Olympic_1: "sport",
+"event").
+
+Summer Games (LOH)
+  S_aesthetic       artistic + rhythmic gymnastics, trampolining, diving,
+                    synchronized / artistic swimming
+  S_speed_power     athletics sprints, hurdles, relays, jumps, decathlon /
+                    heptathlon; track cycling, BMX racing
+  S_strength        athletics throws (shot put, discus, hammer, javelin);
+                    weightlifting
+  S_endurance       athletics 800 m and longer, walks, marathon, steeplechase;
+                    triathlon, modern pentathlon, mountain bike
+  S_swimming        swimming, marathon swimming
+  S_rowing_canoe    rowing, canoe sprint, canoe slalom
+  S_combat          wrestling, judo, taekwondo
+  S_team            volleyball, beach volleyball, handball, water polo,
+                    field hockey
+  S_racket_fencing  badminton, table tennis, fencing
+  S_precision       shooting, archery, sailing, equestrian
+
+Winter Games (ZOH)
+  W_endurance         cross-country skiing, biathlon, Nordic combined
+  W_speed_skating     speed skating, short track
+  W_sliding           bobsleigh, luge, skeleton
+  W_alpine_freestyle  alpine skiing, freestyle skiing, snowboarding,
+                      ski jumping
+  W_figure_skating    figure skating
+
+Excluded on purpose (the peak of the sport is not the Olympics):
+  football (World Cup), tennis and golf (majors), basketball (NBA, World Cup),
+  baseball, softball, rugby / rugby sevens, boxing (professional boxing),
+  road cycling (Tour de France, classics), ice hockey (NHL / Stanley Cup),
+  curling (very small sample, little physical profile).
+Also excluded: art competitions, discontinued and demonstration sports,
+sports new since 2020 (skateboarding, surfing, climbing, karate, ...).
+
+Sample sizes in Olympic_2, Games 1960 - 2016 (athlete x Games):
+  Summer   S_aesthetic 6 013, S_speed_power 14 915, S_strength 6 284,
+           S_endurance 10 077, S_swimming 9 905, S_rowing_canoe 11 933,
+           S_combat 9 391, S_team 14 724, S_racket_fencing 6 458,
+           S_precision 14 523
+  Winter   W_endurance 5 558, W_speed_skating 2 869, W_sliding 3 270,
+           W_alpine_freestyle 6 278, W_figure_skating 1 746
+  Height is known for 87 - 98 % of them.
