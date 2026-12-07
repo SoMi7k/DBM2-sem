@@ -1,9 +1,0 @@
-Záměr:
-
-A) Tělesné typy sportovců se v čase od sebe oddalují.
-
-B) Výhoda výšky (BMI) pro zisk medaile se liší podle sportu a někde je opačná.
-
-C) Věk vrcholu v jednotlivých sportech a jeho posun.
-
-Implementujte hypotézu B a hypotézu C. Vytvořte pro každou hypotézu jeden soubor. 

@@ -1,0 +1,55 @@
+Country,NoCC,Event,Year,Edition
+Greece,14,43,1896,Summer
+France,26,95,1900,Summer
+United States,12,95,1904,Summer
+Great Britain,22,110,1908,Summer
+Sweden,28,102,1912,Summer
+Belgium,29,156,1920,Summer
+France,44,126,1924,Summer
+Netherlands,46,109,1928,Summer
+United States,37,117,1932,Summer
+Germany,49,129,1936,Summer
+Great Britain,59,136,1948,Summer
+Finland,69,149,1952,Summer
+Australia,72,151,1956,Summer
+Italy,83,150,1960,Summer
+Japan,93,163,1964,Summer
+Mexico,112,172,1968,Summer
+West Germany,121,195,1972,Summer
+Canada,92,198,1976,Summer
+Soviet Union,80,203,1980,Summer
+United States,140,221,1984,Summer
+Republic of Korea,159,237,1988,Summer
+Spain,169,257,1992,Summer
+United States,197,271,1996,Summer
+Australia,199,300,2000,Summer
+Greece,201,301,2004,Summer
+People's Republic of China,204,302,2008,Summer
+Great Britain,204,302,2012,Summer
+Brazil,207,306,2016,Summer
+Japan,206,339,2020,Summer
+France,206,329,2024,Summer
+France,16,16,1924,Winter
+Switzerland,25,14,1928,Winter
+United States,17,14,1932,Winter
+Germany,28,17,1936,Winter
+Switzerland,28,22,1948,Winter
+Norway,30,22,1952,Winter
+Italy,32,24,1956,Winter
+United States,30,27,1960,Winter
+Austria,36,34,1964,Winter
+France,37,35,1968,Winter
+Japan,35,35,1972,Winter
+Austria,37,37,1976,Winter
+United States,37,38,1980,Winter
+Yugoslavia,49,39,1984,Winter
+Canada,57,46,1988,Winter
+France,64,57,1992,Winter
+Norway,67,61,1994,Winter
+Japan,72,68,1998,Winter
+United States,78,78,2002,Winter
+Italy,80,84,2006,Winter
+Canada,82,86,2010,Winter
+Russian Federation,88,98,2014,Winter
+Republic of Korea,92,102,2018,Winter
+People's Republic of China,91,109,2022,Winter

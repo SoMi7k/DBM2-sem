@@ -9,5 +9,8 @@ wheels/
 # Virtual environments
 .venv
 
+# Pictures
+figures/
+
 # My folders
 z-garbage
