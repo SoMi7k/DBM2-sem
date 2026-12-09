@@ -125,13 +125,13 @@ D = počet disciplín, S = možné medaile, M = medaile země. Součty jsou pře
 
 **Příklad, hry 2016:**
 
-| Země | Disciplíny | Možné medaile | Medaile | Úspěšnost (1 = průměr) |
-|---|---|---|---|---|
-| USA | 245 | 431 | 121 | 2,71 |
-| Velká Británie | 198 | 298 | 67 | 2,17 |
-| Čína | 209 | 321 | 70 | 2,11 |
-| Německo | 218 | 333 | 42 | 1,22 |
-| Austrálie | 194 | 292 | 29 | 0,96 |
+| Země           | Disciplíny | Možné medaile | Medaile | Úspěšnost (1 = průměr) |
+| -------------- | ---------- | ------------- | ------- | ---------------------- |
+| USA            | 245        | 431           | 121     | 2,71                   |
+| Velká Británie | 198        | 298           | 67      | 2,17                   |
+| Čína           | 209        | 321           | 70      | 2,11                   |
+| Německo        | 218        | 333           | 42      | 1,22                   |
+| Austrálie      | 194        | 292           | 29      | 0,96                   |
 
 Německo a Austrálie mají podobný záběr jako Velká Británie, ale proměňují mnohem menší část svých šancí.
 

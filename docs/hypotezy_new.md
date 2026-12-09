@@ -48,6 +48,7 @@ Postup je níže. Jedna věc předem: A a B se z velké části překrývají, p
      - *hodnocené rozhodčími:* gymnastika, skoky do vody, box, synchronizované plavání, drezura
      - *měřitelné:* atletika, plavání, vzpírání, veslování, střelba
    - Spočítejte efekt pořadatele zvlášť pro každou skupinu, nebo jako interakci `poradatel × hodnoceny_rozhodcimi`.
+6. Kontrola - týmy/jednotlivci, vyřazené sporty
 
 **Pasti, které uveďte v omezeních:**
 - **Pořadatel má automatickou kvalifikaci a výrazně větší výpravu.** Část výhody je jen „víc startujících“. Kontrolujte proto `pocet_sportovcu`, případně jako alternativu sledujte medaile na jednoho sportovce. Je to silný bod pro diskusi.
