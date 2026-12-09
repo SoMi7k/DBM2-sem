@@ -13,8 +13,8 @@ Každá analýza se počítá ve dvou variantách:
 
 Spuštění ze složky src:  python tymy_jednotlivci.py > ../docs/tymy_jednotlivci_vystup.txt
 """
-from kontrola_vrchol import *  # noqa: F401,F403  (data, priprav, fit, panel, permutace, ...)
-from kontrola_vrchol import (FORMULAS, K, KLAB, N_PERM, bootstrap_k0, fit, fmt, glm_fe, hostitele_L, hry,
+from help.kontrola_vrchol import *  # noqa: F401,F403  (data, priprav, fit, panel, permutace, ...)
+from help.kontrola_vrchol import (FORMULAS, K, KLAB, N_PERM, bootstrap_k0, fit, fmt, glm_fe, hostitele_L, hry,
                              kolem_poradani, k_matice, name, panel, permutace, pool_silnych, pozice_radku,
                              ppml_fe, priprav, results_all, results_vrchol, rng, slozky, starty, summer,
                              tabulka, winter)

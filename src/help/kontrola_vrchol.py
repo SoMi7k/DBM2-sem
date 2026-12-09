@@ -21,7 +21,7 @@ import statsmodels.formula.api as smf
 from scipy.stats import spearmanr
 from sklearn.metrics import r2_score
 
-from sport_groups import add_sport_group
+from help.sport_groups import add_sport_group
 
 warnings.filterwarnings("ignore")
 pd.set_option("display.width", 200)
