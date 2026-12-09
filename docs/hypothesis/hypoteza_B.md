@@ -1,6 +1,6 @@
 # Hypotéza B: Výhoda pořadatele v čase a podle typu sportu
 
-Notebook: [src/hypoteza_B.ipynb](src/hypoteza_B.ipynb) · grafy: [figures/hypoteza_B/](figures/hypoteza_B/)
+Notebook: [src/hypoteza_B.ipynb](../../src/hypoteza_B.ipynb) · grafy: [figures/hypoteza_B/](../../figures/hypoteza_B/)
 
 ## Hypotéza
 
@@ -70,7 +70,7 @@ log E[medaile_it] = α_i + γ_t + β₋₂·D(t−2) + β₋₁·D(t−1) + β�
 
 ### 3.2 Výsledky
 
-![Event study](figures/hypoteza_B/01_event_study.png)
+![Event study](../../figures/hypoteza_B/01_event_study.png)
 
 | Hry | Násobek | 95% IS | p (regrese) | p (permutace) |
 |---|---|---|---|---|
@@ -147,7 +147,7 @@ Německo a Austrálie mají podobný záběr jako Velká Británie, ale proměň
 
 ### 4.3 Výsledky
 
-![Rozklad výhody pořadatele](figures/hypoteza_B/02_rozklad_poradatele.png)
+![Rozklad výhody pořadatele](../../figures/hypoteza_B/02_rozklad_poradatele.png)
 
 **Rok pořádání:** podíl medailí **×2,67** oproti hrám 12–20 let předtím (95% IS 1,78–4,05).
 
@@ -218,7 +218,7 @@ Pokud domácí výhodu zčásti nesou rozhodčí (vědomě i nevědomě, pod tla
 - **Rozdíl skupin** testujeme permutačně: stejní falešní pořadatelé pro obě skupiny, statistika = rozdíl koeficientů pro rok t.
 - **Rozklad:** stejný jako v části 4, součty jsou uvnitř skupiny sportů.
 
-![Typ sportu](figures/hypoteza_B/03_typ_sportu.png)
+![Typ sportu](../../figures/hypoteza_B/03_typ_sportu.png)
 
 **Event study, násobek medailí:**
 

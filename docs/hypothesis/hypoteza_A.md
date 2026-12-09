@@ -1,6 +1,6 @@
 # Hypotéza A: Kdo získává víc medailí, než by měl?
 
-Notebook: [src/hypoteza_A.ipynb](src/hypoteza_A.ipynb) · grafy: [figures/hypoteza_A/](figures/hypoteza_A/)
+Notebook: [src/hypoteza_A.ipynb](../../src/hypoteza_A.ipynb) · grafy: [figures/hypoteza_A/](../../figures/hypoteza_A/)
 
 ## Hypotéza
 
@@ -166,7 +166,7 @@ Počet disciplín roste (461 medailí v roce 1960, 1 080 v roce 2020). Proto pra
 
 ### 4.1 Ekonomika a medaile
 
-![HDP vs medaile](figures/hypoteza_A/01_hdp_vs_medaile.png)
+![HDP vs medaile](../../figures/hypoteza_A/01_hdp_vs_medaile.png)
 
 - **Silná závislost:** Spearmanovo ρ mezi podílem na světovém HDP a podílem na medailích je 0,65.
 - **Pořadatelé (červeně) leží většinou v horní části mraku bodů.**
@@ -188,7 +188,7 @@ Počet disciplín roste (461 medailí v roce 1960, 1 080 v roce 2020). Proto pra
 
 V závorkách je 95% interval spolehlivosti. „n. s.“ znamená statisticky nevýznamné.
 
-![Koeficienty](figures/hypoteza_A/02_koeficienty.png)
+![Koeficienty](../../figures/hypoteza_A/02_koeficienty.png)
 
 **Interpretace:**
 - **Bohatství je silnější faktor než velikost.**
@@ -212,7 +212,7 @@ V závorkách je 95% interval spolehlivosti. „n. s.“ znamená statisticky ne
 | Poisson M3 + lag | 1,75 | 3,69 | 0,937 | 0,881 |
 | Random Forest (M3) | 1,86 | 4,73 | 0,896 | 0,868 |
 
-![Predikce na testu](figures/hypoteza_A/03_predikce_test.png)
+![Predikce na testu](../../figures/hypoteza_A/03_predikce_test.png)
 
 **Interpretace:**
 - **Nejlepší predikcí je minulý výsledek.** Žádný model naivní lag nepřekonal. Poisson M3 je mu velmi blízko, Random Forest je o něco horší.
@@ -223,7 +223,7 @@ V závorkách je 95% interval spolehlivosti. „n. s.“ znamená statisticky ne
 
 Jsou to rezidua modelu M1 bez režimu. Skutečné a očekávané medaile jsou sečtené za roky 1960–2020. Do přehledu jsou zařazené jen země s alespoň 5 hrami a očekáváním alespoň 5 medailí (137 zemí).
 
-![Rezidua zemí](figures/hypoteza_A/04_rezidua_zeme.png)
+![Rezidua zemí](../../figures/hypoteza_A/04_rezidua_zeme.png)
 
 **Nad očekáváním (poměr skutečnost / očekávání):**
 
@@ -279,7 +279,7 @@ Jsou to rezidua modelu M1 bez režimu. Skutečné a očekávané medaile jsou se
 
 ### 4.5 Komunistické státy v čase
 
-![Režim v čase](figures/hypoteza_A/05_rezim_v_case.png)
+![Režim v čase](../../figures/hypoteza_A/05_rezim_v_case.png)
 
 Graf ukazuje poměr skutečných a očekávaných medailí (M1 bez režimu) pro tři skupiny zemí.
 

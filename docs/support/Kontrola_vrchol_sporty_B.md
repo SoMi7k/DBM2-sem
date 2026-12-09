@@ -1,6 +1,6 @@
 # Kontrola: jen sporty, kde je olympiáda vrchol
 
-Skript: [src/kontrola_vrchol.py](../src/kontrola_vrchol.py) · celý výstup: [kontrola_vrchol_vystup.txt](kontrola_vrchol_vystup.txt)
+Skript: [src/help/kontrola_vrchol.py](../../src/help/kontrola_vrchol.py)
 
 ## Otázka
 
@@ -8,7 +8,7 @@ Mění se výsledky hypotéz A a B, když počítáme jen sporty, kde na olympi�
 
 ## Postup
 
-- Vyřazené sporty určuje `src/sport_groups.py` (viz `docs/notes.md`). Sport je vyřazený, když mu `assign_group` vrátí `None`.
+- Vyřazené sporty určuje `src/help/sport_groups.py`. Sport je vyřazený, když mu `assign_group` vrátí `None`.
 - **Letní hry:** box, silniční cyklistika, tenis, basketbal (i 3x3), fotbal, baseball, softball, golf a ragby 7.
   Vypadnou i nové sporty od roku 2020 (karate, skateboarding, surfing, lezení, BMX freestyle).
   - Celkem je to **10,5 % medailí 1960–2020** (1 287 z 12 242).

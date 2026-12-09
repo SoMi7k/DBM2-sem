@@ -1,6 +1,6 @@
 # Hypotéza A (zimní hry): Kdo získává víc medailí, než by měl?
 
-Notebook: [src/hypoteza_A_zimni.ipynb](src/hypoteza_A_zimni.ipynb) · grafy: [figures/hypoteza_A_zimni/](figures/hypoteza_A_zimni/) · letní verze: [hypoteza_A.md](hypoteza_A.md)
+Notebook: [src/hypoteza_A_zimni.ipynb](../../src/hypoteza_A_zimni.ipynb) · grafy: [figures/hypoteza_A_zimni/](../../figures/hypoteza_A_zimni/) · letní verze: [hypoteza_A.md](../hypothesis/hypoteza_A.md)
 
 ## Hypotéza
 
@@ -32,7 +32,7 @@ Rozdíly v přípravě dat oproti letním hrám:
 | Pseudo-R² M0 / M1 / M2 / M3 | 0,73 / 0,78 / 0,89 / 0,92 | 0,32 / 0,55 / 0,78 / 0,88 |
 | R² na testu: M1 / M3 / naivní lag | 0,11 / 0,94 / 0,94 | 0,45 / 0,87 / 0,84 |
 
-![Srovnání léto vs. zima](figures/hypoteza_A_zimni/06_srovnani_leto_zima.png)
+![Srovnání léto vs. zima](../../figures/hypoteza_A_zimni/06_srovnani_leto_zima.png)
 
 ### Co vyšlo stejně
 1. **Populace i bohatství jsou významné, bohatství víc než velikost.**
@@ -53,7 +53,7 @@ Rozdíly v přípravě dat oproti letním hrám:
 
 | | |
 |---|---|
-| ![](figures/hypoteza_A_zimni/01_hdp_vs_medaile.png) | ![](figures/hypoteza_A_zimni/02_koeficienty.png) |
-| ![](figures/hypoteza_A_zimni/03_predikce_test.png) | ![](figures/hypoteza_A_zimni/05_rezim_v_case.png) |
+| ![](../../figures/hypoteza_A_zimni/01_hdp_vs_medaile.png) | ![](../../figures/hypoteza_A_zimni/02_koeficienty.png) |
+| ![](../../figures/hypoteza_A_zimni/03_predikce_test.png) | ![](../../figures/hypoteza_A_zimni/05_rezim_v_case.png) |
 
-![Rezidua po zemích](figures/hypoteza_A_zimni/04_rezidua_zeme.png)
+![Rezidua po zemích](../../figures/hypoteza_A_zimni/04_rezidua_zeme.png)

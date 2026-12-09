@@ -1,6 +1,6 @@
 # Týmové vs. individuální disciplíny
 
-Skript: [src/tymy_jednotlivci.py](../src/tymy_jednotlivci.py) · celý výstup: [tymy_jednotlivci_vystup.txt](tymy_jednotlivci_vystup.txt)
+Skript: [src/help/tymy_jednotlivci.py](../../src/help/tymy_jednotlivci.py)
 
 ## Otázka
 
@@ -34,7 +34,7 @@ Týmová medaile se počítá jednou.
   - **v B** permutačním testem se stejnými falešnými pořadateli pro obě skupiny, jako u hodnocených a měřitelných sportů
 - Vše je ve dvou variantách:
   - **všechny sporty**
-  - **jen sporty s vrcholem na OH:** bez fotbalu, basketbalu, hokeje atd., viz `kontrola_vrchol.md`
+  - **jen sporty s vrcholem na OH:** bez fotbalu, basketbalu, hokeje atd., viz [Kontrola_vrchol_sporty_B.md](Kontrola_vrchol_sporty_B.md)
 - Pokud není řečeno jinak, čísla jsou z varianty se všemi sporty. Varianta „vrchol“ dává stejné závěry.
 
 ## Výsledky ve zkratce
