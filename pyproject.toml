@@ -1,17 +1,22 @@
 [project]
 name = "dbm2-sem"
 version = "0.1.0"
-description = "Add your description here"
+description = "Semestrální práce DBM2: analýza medailí na olympijských hrách"
 readme = "README.md"
 authors = [
     { name = "SoMi7k", email = "davidwimmer395@gmail.com" }
 ]
 requires-python = ">=3.15"
-dependencies = []
+dependencies = [
+    "jupyter",
+    "matplotlib",
+    "numpy",
+    "openpyxl",
+    "pandas",
+    "scikit-learn",
+    "scipy",
+    "statsmodels",
+]
 
-[project.scripts]
-dbm2-sem = "dbm2_sem:main"
-
-[build-system]
-requires = ["uv_build>=0.13.7,<0.14.0"]
-build-backend = "uv_build"
+[tool.uv]
+package = false

@@ -1,41 +1,52 @@
-# Semestrální práce ZS 2026
-Účelem semestrální práce je vyzkoušet si vyřešit malý datově-analytický problém, ve kterém použijete některý z postupů a technik řešených na cvičeních.
+# Kdo na olympiádě vyhrává víc, než by měl?
 
-## Cíle
-- Zvolit nebo nalézt dataset související s definovaným řešitelným problémem.
-- Data vhodně předzpracovat a zvážit případně přidání dalších zdrojů nebo tvorbu sekundárních atributů (feature engineering), které by mohly pomoci v analýze.
-- Zvolit a aplikovat vhodné metody analýzy nebo dolování dat.
-Prezentovat výsledky s důrazem na metodologii, interpretaci výsledků a získané poznatky.
+Semestrální práce z DBM2, ZS 2026. Autor: David Wimmer.
 
-## Struktura práce
-### Formulace problému
-Na začátku práce je potřeba definovat, jaký problém vás zajímá a chcete se pokusit ho vyřešit. Můžete **(A)** vycházet z konkrétních dat a vytvořit hypotézu, kterou budete chtít ověřit. Případně můžete **(B)** nejprve stanovit otázku ke zkoumání a vhodná data vyhledat až následně.
+Zkoumám dvě otázky na datech z olympijských her od roku 1960:
 
-Např. pro přístup **(B)** si lze položit hypotetickou otázku, zda délka názvu předmětu na VŠ souvisí s úspěšností u zkoušky. To by vedlo k potřebě získat data o výsledcích zkoušek a názvech předmětů. Následně by mohlo být podstatné nález porovnat s další univerzitou a zjistit, zda je výsledek obecný nebo specifický pro danou školu.
+- **Hypotéza A:** Dá se počet medailí země vysvětlit její velikostí a bohatstvím? Kdo z toho vybočuje?
+- **Hypotéza B:** Jakou výhodu má pořadatel a odkud se bere?
 
-### Výběr/získání dat
-Dle zvoleného přístupu buď **(A)** již máte primární dataset a můžete zkusit dohledat další, který by přidal relevantní informaci pro zpracování, nebo **(B)** budete muset veškerá data vyhledat na základě zvolené otázky.
+## Jak hypotézy dopadly
 
-Pokud byste potřebovali k volbě datasetu/otázky inspiraci, zkuste se podívat např. na:
+| | Tvrzení | Výsledek | Proč |
+|---|---|---|---|
+| **A1** | Populace a bohatství vysvětlují velkou část medailí | ano, s omezením | vysvětlí 67 %, na nových hrách R² 0,73; minulý výsledek země ale předpovídá lépe (0,94) |
+| **A2** | Pořadatel má víc medailí, než odpovídá jeho velikosti a bohatství | ano, v létě | 1,77× víc, hlavně díky větší výpravě; v zimě neprokázáno |
+| **A3** | Některé země dlouhodobě vybočují | ano | Kuba 12,6× nad očekáváním, Indie má jen 9 % očekávaných medailí |
+| **B1** | Pořadatel získá doma víc medailí než obvykle | ano | 1,61× v létě, 1,52× v zimě |
+| **B2** | Výhoda začíná už před hrami a přetrvá po nich | ne | před hrami nic, po hrách jen náznak v létě |
+| **B3** | Výhoda není jen ve větším počtu disciplín | ano | asi 65 % jsou disciplíny navíc, asi 31 % vyšší úspěšnost |
+| **B4** | Výhoda je větší ve sportech s rozhodčími | neprokázáno | p = 0,05, bez boxu p = 0,20 |
 
-- Kaggle.com — kde jsou jednak zajímavé datasety s náměty na zpracování, případně tam bývají vypisované i soutěže pro řešení Data Science problémů.
-- **API u vaší oblíbené služby**/aplikace/hry — poměrně často lze získat nějaká data o vaší aktivitě, případně anonymizovaná data o ostatních uživatelích. Je možné, že by tam bylo něco zajímavého k dalšímu zpracování.
-? Data by měla být veřejná nebo eticky získaná s příslušnou licencí vhodnou pro naše použití. Pokud máte vlastní citlivá data, zvažte, do jaké míry je bude potřeba anonymizovat, a v projektu používejte až anonymizovanou verzi.
+## Jak jsem postupoval
 
-### Předzpracování dat
-V této fázi budete řešit klasické transformace pro očištění dat od chybějících hodnot, diskretizaci numerických hodnot, normalizaci/standardizaci, redukci dimenzionality atd. Kromě toho zvažte, zda by nebylo vhodné vytvořit i nějaká sekundární data, např.:
+1. **Data:** medaile a výsledky z Olympedie, HDP a populace z Maddison Project Database. Světovou banku jsem zkusil jako první, ale chyběla v ní data pro 17 % medailí (SSSR, Československo…).
+2. **Příprava:** tabulka, kde jeden řádek je jedna země na jedněch hrách. Medaile převádím na podíl, protože se jich na každých hrách rozdává jiný počet.
+3. **Hypotéza A:** Poissonova regrese, do které postupně přidávám faktory (populace, bohatství, pořadatel, režim, výprava, minulý výsledek) a sleduju, co který přinesl.
+4. **Hypotéza B:** pořadatele srovnávám s jeho vlastními výsledky na jiných hrách. Že nejde o náhodu, ověřuju losováním falešných pořadatelů.
 
-- Pokud máte data snapshot charakteru (v podstatě aktuální stav v DB, který se průběžně mění), zvažte, jestli nepoužít data z různých časových okamžiků a nevytvořit časové řady nebo odvodit např. aktivitu uživatelů (pokud se mezi snapshoty změní atribut jako počet odehraných her, poslední přihlášení nebo oblíbené položky, lze usoudit, že uživatel byl někdy v mezičase aktivní).
-- Pokud pracujete s časovými řadami, můžete potřebovat vytvořit odvozené hodnoty lag a lead intervalů. Např. u meteorologických dat byste pro záznam s aktuální teplotou přidali atribut teploty z předchozího dne nebo třeba z příslušného období minulého roku.
+## Co je kde
 
-### Analytický postup
-Zde je potřeba individuálně zvolit statistickou techniku nebo machine learningový model, který může vyřešit vaši otázku nebo nějakým způsobem pomoci v analýze. Zvažte hlavně koncepty z první půlky semestru, ale není problém řešit otázku i jinými způsoby nebo alternativními knihovnami.
+| Soubor | Obsah |
+|---|---|
+| [docs/hypoteza_A.md](docs/hypoteza_A.md), [docs/hypoteza_B.md](docs/hypoteza_B.md) | shrnutí postupu a výsledků (**začít tady**) |
+| [src/hypoteza_A.ipynb](src/hypoteza_A.ipynb), [src/hypoteza_B.ipynb](src/hypoteza_B.ipynb) | výpočty krok po kroku |
+| [src/priprava_dat.py](src/priprava_dat.py) | načtení a spojení dat |
+| [src/vypocty_poradatel.py](src/vypocty_poradatel.py) | pomocné výpočty pro hypotézu B |
+| [docs/hypotezy_new.md](docs/hypotezy_new.md) | plán analýzy před začátkem práce |
+| [docs/zadani.md](docs/zadani.md) | zadání |
 
-Nezapomeňte v dokumentaci zdůvodnit výběr metody a uvést, co od zvoleného postupu očekáváte.
+## Spuštění
 
-Součástí analýzy je i vyhodnocení, nakolik výsledky odpovídají na původní otázku a jaká mají omezení. Vysvětlete, čím jsou nalezené výsledky užitečné, co podporuje jejich věrohodnost a na co si dát pozor při jejich interpretaci.
+```
+pip install pandas numpy scipy matplotlib statsmodels scikit-learn openpyxl jupyter
+cd src
+jupyter notebook
+```
 
-### Prezentace výsledků
-Chápejte prezentaci jako prostor, kde se pokusíte **srozumitelně vysvětlit hlavní zjištění i posluchačům, kteří vaše data neznají.** Nejde jen o to, ukázat výsledky, ale i vysvětlit, co znamenají a jak by mohly být využity. K tomu může sloužit pomocná ilustrace nebo dobře sestavený podpůrný slide.
+## Co se změnilo proti prezentaci
 
-Kromě toho mě bude zajímat technická část, tj. vysvětlení metodologie, kterou jste použili, jak jste se k výsledkům dostali, a jaké výzvy jste museli řešit.
+- **A1:** v prezentaci jsem uvedl, že model na nových hrách selhává (R² 0,11). Platí to ale jen pro model s politickým režimem a může za to jediná země, Čína. Populace a bohatství samy mají R² 0,73.
+- **B2:** doznívání výhody po hrách jsem v prezentaci bral jako potvrzené. Je to jen náznak: interval z regrese zahrnuje 1 a na zimních hrách se neobjevilo.
+- **B4:** doplnil jsem kontrolu bez boxu, po které rozdíl mezi sporty není průkazný.
