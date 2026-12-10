@@ -81,19 +81,27 @@ docs/
   Zadani.md            zadání semestrální práce
   Grafy.md             přehled všech grafů
   hypothesis/          hlavní dokumenty hypotéz A a B
-  support/             kontroly robustnosti
+  support/             podpůrná explorace
+  pptx/                prezentace
 figures/               grafy uložené z notebooků
 src/
   hypoteza_A.ipynb         hypotéza A, letní hry
   hypoteza_A_zimni.ipynb   hypotéza A, zimní hry a srovnání s letními
   hypoteza_B.ipynb         hypotéza B
-  help/                    skripty pro kontroly robustnosti a rozdělení sportů
-DBM2-prez.pptx         prezentace
+  help/                    skripty pro podpůrnou exploraci a rozdělení sportů
 ```
 
 ## Jak to spustit
 
 Python 3.15, balíčky: `pandas numpy matplotlib statsmodels scikit-learn scipy openpyxl`.
+Nebo je v adrsáři soubor *requirements.txt*, kdy stačí udělat následující kroky.
+
+```powershell
+> cd src
+> python -m venv .venv
+> .\.venv\Scripts\activate
+> pip install -r requirements.txt
+```
 
 - Notebooky se spouštějí ze složky `src/` (používají cesty `../data` a `../figures`). Grafy se uloží do `figures/`.
 - Skripty kontrol se spouštějí také ze `src/` jako moduly, např. `python -m help.kontrola_vrchol`.
