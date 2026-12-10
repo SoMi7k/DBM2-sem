@@ -75,11 +75,11 @@ Podrobný seznam je v části „Omezení“ každého dokumentu.
 
 ## Struktura repozitáře
 
-```
-data/                  vstupní data (Olympedia, Maddison, Světová banka pro srovnání)
+```        
 docs/
   Zadani.md            zadání semestrální práce
   Grafy.md             přehled všech grafů
+  Data.md              přehled vstupních dat (Olympedia, Maddison, Světová banka pro srovnání)
   hypothesis/          hlavní dokumenty hypotéz A a B
   support/             podpůrná explorace
   pptx/                prezentace
